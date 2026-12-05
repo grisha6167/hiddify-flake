@@ -3,6 +3,8 @@
   appimageTools,
   fetchurl,
   makeDesktopItem,
+  pkgs,
+  ...
 }:
 
 let
@@ -15,7 +17,7 @@ let
     hash = "sha256-B+ZWXoR5pnicpkVpJKkc6IbnFn+Dhk8LogvDKOm25Ms=";
   };
 
-  appimageContents = appimageTools.extractType2 {
+  appimageContents = appimageTools.extract {
     inherit pname version src;
   };
 
@@ -34,6 +36,33 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+
+  extraPkgs =
+    pkgs: with pkgs; [
+      libGL
+      mesa
+      libX11
+      libXcursor
+      libXi
+      libXrandr
+      libXrender
+      libXtst
+      libxcb
+      gtk3
+      glib
+      cairo
+      pango
+      atk
+      gdk-pixbuf
+      libayatana-appindicator
+      dbus
+      nss
+      nspr
+      cups
+      alsa-lib
+      libepoxy
+      zstd
+    ];
 
   extraInstallCommands = ''
     install -Dm644 \
