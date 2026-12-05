@@ -36,8 +36,6 @@ appimageTools.wrapType2 {
   inherit pname version src;
 
   extraInstallCommands = ''
-    mv $out/bin/${pname}-${version} $out/bin/${pname}
-
     install -Dm644 \
       ${desktopItem}/share/applications/${pname}.desktop \
       $out/share/applications/${pname}.desktop
